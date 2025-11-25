@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V15i desenvolvimento</title>
+  <meta name="description" content="Site moderno nas cores vermelho e preto, responsivo e acessível." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #e50914;
+      --red-dark: #b20710;
+      --black: #0f0f10;
+      --gray-900: #151517;
+      --gray-700: #2a2a2d;
+      --gray-500: #525257;
+      --white: #ffffff;
+      --shadow: 0 10px 20px rgba(0,0,0,0.35);
+      --radius: 14px;
+      --transition: 220ms ease;
+    }
+
+    /* Reset + base */
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--white); text-decoration: none; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    /* Header / Nav */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter: saturate(1.2) blur(6px);
+      background: linear-gradient(180deg, rgba(20,20,22,0.85) 0%, rgba(20,20,22,0.55) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.5px;
+    }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      box-shadow: var(--shadow);
+    }
+    .menu {
+      display: flex; align-items: center; gap: 18px;
+    }
+    .menu a {
+      padding: 8px 12px; border-radius: 10px; transition: background var(--transition), color var(--transition);
+      color: #eaeaea;
+    }
+    .menu a:hover { background: var(--gray-900); color: var(--white); }
+    .cta {
+      background: var(--red); color: var(--white); font-weight: 700;
+      padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow);
+      transition: transform var(--transition), background var(--transition);
+    }
+    .cta:hover { transform: translateY(-2px); background: var(--red-dark); }
+
+    /* Mobile nav */
+    .burger {
+      display: none; width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1); background: var(--gray-900);
+      align-items: center; justify-content: center; cursor: pointer; color: var(--white);
+    }
+    .burger span { width: 20px; height: 2px; background: var(--white); position: relative; display: block; }
+    .burger span::before, .burger span::after {
+      content: ""; position: absolute; left: 0; width: 100%; height: 2px; background: var(--white);
+      transform-origin: center; transition: transform var(--transition);
+    }
+    .burger span::before { top: -6px; }
+    .burger span::after { top: 6px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 80px 0 60px;
+      background:
+        radial-gradient(1000px 400px at -20% -20%, rgba(229,9,20,0.12), transparent 60%),
+        radial-gradient(800px 320px at 120% 20%, rgba(229,9,20,0.10), transparent 60%),
+        linear-gradient(180deg, var(--gray-900) 0%, var(--black) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 54px); line-height: 1.1; margin: 0 0 12px;
+      font-weight: 800;
+    }
+    .hero p { color: #d9d9d9; margin: 0 0 22px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 12px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--gray-900); color: var(--white); transition: transform var(--transition), background var(--transition), border var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); background: #1c1c1f; border-color: rgba(255,255,255,0.15); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      border: none; box-shadow: var(--shadow);
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #141416 0%, #0f0f10 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 18px; }
+    .metric {
+      background: var(--gray-900); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .metric .num { font-size: 22px; font-weight: 800; color: var(--red); }
+    .metric .label { font-size: 12px; color: #bfbfc4; }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    .section-title { font-size: 28px; margin: 0 0 14px; font-weight: 800; }
+    .section-sub { color: #cfcfd4; margin: 0 0 26px; }
+
+    /* Cards grid */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, #141416 0%, #101012 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { color: #cfcfd4; margin: 0; }
+
+    /* Feature list */
+    .features { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .feature {
+      display: flex; gap: 14px; padding: 14px;
+      background: var(--gray-900); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+    }
+    .feature .icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark)); flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+    .feature h4 { margin: 0 0 6px; font-size: 16px; }
+    .feature p { margin: 0; color: #cfcfd4; }
+
+    /* Testimonials */
+    .testimonials { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .quote {
+      background: #141416; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .quote p { margin: 0 0 10px; color: #e6e6e8; }
+    .quote .author { font-size: 13px; color: #bfbfc4; }
+
+    /* Contact */
+    .contact {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    }
+    form {
+      display: grid; gap: 12px; background: #121214;
+      border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    label { font-weight: 600; font-size: 14px; }
+    input, textarea {
+      width: 100%; padding: 12px 12px; color: var(--white);
+      background: #1a1a1d; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; outline: none; transition: border var(--transition), box-shadow var(--transition);
+    }
+    input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(229,9,20,0.25); }
+    textarea { min-height: 120px; resize: vertical; }
+    .contact-info {
+      background: #121214; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .info-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark)); flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: #0c0c0d; padding: 28px 0; color: #bfbfc4;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 18px; }
+    .footer-title { color: var(--white); font-weight: 800; margin: 0 0 10px; }
+    .social { display: flex; gap: 10px; }
+    .chip {
+      padding: 8px 12px; border-radius: 10px; background: var(--gray-900); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .copyright { margin-top: 16px; font-size: 13px; color: #9a9aa0; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .testimonials { grid-template-columns: 1fr 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .menu { display: none; }
+      .burger { display: inline-flex; }
+      .grid, .features, .testimonials, .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0 40px; }
+    }
+
+    /* Mobile drawer */
+    .drawer {
+      position: fixed; inset: 0 0 auto auto; top: 60px; right: 16px; width: min(92vw, 360px);
+      background: #121214; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius);
+      box-shadow: var(--shadow); display: none; flex-direction: column; overflow: hidden;
+    }
+    .drawer a { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .drawer a:last-child { border-bottom: none; }
+    .drawer.show { display: flex; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header aria-label="Site navigation">
+    <div class="container nav">
+      <div class="brand">
+        <img src="C:\Users\cleds\OneDrive\Pictures\Sem título-2.webp" alt="logo" width="50" height="50"/>
+        <span>Desenvolvendo sua solu</span>
+      </div>
+      <nav class="menu" aria-label="Principal">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato" class="cta">Contato</a>
+      </nav>
+      <button class="burger" aria-label="Abrir menu" id="burger">
+        <span></span>
+      </button>
+    </div>
+    <div class="drawer" id="drawer" aria-label="Menu móvel">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-inner">
+      <div>
+        <h1><p>Sua demanda</p></h1>
+        <h1><p>+ Inovação</p></h1>
+        <h1><p>= Sucesso</p></h1>
+        <p>Um site completo, moderno, responsivo e acessível. Ideal para portfólios, empresas e projetos digitais com personalidade.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contato">Solicitar orçamento</a>
+          <a class="btn" href="#portfolio">Ver projetos</a>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="num">+120</div>
+            <div class="label">Projetos entregues</div>
+          </div>
+          <div class="metric">
+            <div class="num">98%</div>
+            <div class="label">Satisfação</div>
+          </div>
+          <div class="metric">
+            <div class="num">24/7</div>
+            <div class="label">Suporte</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin:0 0 8px;">Destaque</h3>
+        <p>Experiências digitais com alto contraste, tipografia forte e microinterações elegantes — sem perder performance.</p>
+        <div class="features" style="margin-top: 14px;">
+          <div class="feature">
+            <div class="icon" aria-hidden="true"></div>
+            <div>
+              <h4>Performance</h4>
+              <p>Layout leve e otimizado para todos os dispositivos.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="icon" aria-hidden="true"></div>
+            <div>
+              <h4>Acessibilidade</h4>
+              <p>Contraste adequado e navegação por teclado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos">
+    <div class="container">
+      <h2 class="section-title">Serviços</h2>
+      <p class="section-sub">Soluções digitais focadas em impacto visual e resultados.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Branding</h3>
+          <p>Identidade visual memorável com paleta vermelho e preto.</p>
+        </div>
+        <div class="card">
+          <h3>Sites e Landing Pages</h3>
+          <p>Estratégia, design e desenvolvimento com alto desempenho.</p>
+        </div>
+        <div class="card">
+          <h3>Lojas Online</h3>
+          <p>E-commerce com conversão otimizada e experiência premium.</p>
+        </div>
+        <div class="card">
+          <h3>SEO técnico</h3>
+          <p>Arquitetura e conteúdo para ranquear e vender mais.</p>
+        </div>
+        <div class="card">
+          <h3>Automação</h3>
+          <p>Integrações e fluxos que economizam tempo e dinheiro.</p>
+        </div>
+        <div class="card">
+          <h3>Suporte contínuo</h3>
+          <p>Monitoramento, melhorias e evolução constante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfólio -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Portfólio</h2>
+      <p class="section-sub">Alguns trabalhos que unem estética, clareza e performance.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Projeto Nero</h3>
+          <p>Landing page com hero animado e conversão alta.</p>
+        </div>
+        <div class="card">
+          <h3>Crimson Store</h3>
+          <p>Loja com tema escuro e navegação minimalista.</p>
+        </div>
+        <div class="card">
+          <h3>Pulse App</h3>
+          <p>Site de produto com foco em diferenciais e depoimentos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="container">
+      <h2 class="section-title">Sobre</h2>
+      <p class="section-sub">Construímos marcas e experiências digitais com personalidade, simplicidade e impacto.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="icon" aria-hidden="true"></div>
+          <div>
+            <h4>Metodologia</h4>
+            <p>Descoberta, estratégia, design e execução com ciclos curtos.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true"></div>
+          <div>
+            <h4>Valores</h4>
+            <p>Transparência, excelência e foco no resultado real.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <div class="container">
+      <h2 class="section-title">Contato</h2>
+      <p class="section-sub">Fale com a gente e receba uma proposta sob medida.</p>
+      <div class="contact">
+        <form aria-label="Formulário de contato" onsubmit="event.preventDefault(); alert('Mensagem enviada!');">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+          </div>
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="seu@email.com" required />
+          </div>
+          <div>
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Como podemos ajudar?" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+        <div class="contact-info">
+          <div class="info-row">
+            <div class="info-icon" aria-hidden="true"></div>
+            <div>
+              <strong>E-mail</strong>
+              <div>contato@vermelhoepreto.com</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" aria-hidden="true"></div>
+            <div>
+              <strong>Telefone</strong>
+              <div>(91) 99999-0000</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon" aria-hidden="true"></div>
+            <div>
+              <strong>Endereço</strong>
+              <div>Bragança, Pará — Brasil</div>
+            </div>
+          </div>
+          <div class="social" style="margin-top: 16px;">
+            <span class="chip">Instagram</span>
+            <span class="chip">LinkedIn</span>
+            <span class="chip">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4 class="footer-title">Vermelho&Preto</h4>
+        <p>Sites marcantes, acessíveis e rápidos. Orgulhosamente feitos no Brasil.</p>
+        <p class="copyright">© 2025 Vermelho&Preto. Todos os direitos reservados.</p>
+      </div>
+      <div>
+        <h4 class="footer-title">Links</h4>
+        <p><a href="#inicio">Início</a></p>
+        <p><a href="#servicos">Serviços</a></p>
+        <p><a href="#portfolio">Portfólio</a></p>
+        <p><a href="#sobre">Sobre</a></p>
+        <p><a href="#contato">Contato</a></p>
+      </div>
+      <div>
+        <h4 class="footer-title">Newsletter</h4>
+        <p>Assine para receber novidades e dicas.</p>
+        <form onsubmit="event.preventDefault(); alert('Inscrição realizada!');">
+          <input type="email" placeholder="Seu e-mail" required />
+          <div style="height: 10px;"></div>
+          <button class="btn btn-primary" type="submit">Assinar</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navegação móvel
+    const burger = document.getElementById('burger');
+    const drawer = document.getElementById('drawer');
+    burger.addEventListener('click', () => drawer.classList.toggle('show'));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('show')));
+
+    // Suave ao rolar para âncoras
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('href').substring(1);
+        const target = document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
